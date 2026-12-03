@@ -91,6 +91,45 @@ public class ManajemenOutletLaundry {
     public int getJumlahLaundry() {
         return daftarLaundry.size();
     }
+    
+    public String getNamaOutlet() {
+        return this.namaOutlet;
+    }
+
+    public int getJumlahPelanggan() {
+        return this.dataPelanggan.size();
+    }
+    
+    public String getSemuaLaundryTeks() {
+        if (daftarLaundry.isEmpty()) {
+            return "Belum ada data laundry yang tersimpan.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarLaundry.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(daftarLaundry.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariLaundryLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaLaundryTeks();
+        }
+        String kunci = kataKunci.trim().toLowerCase();
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (Laundry l : daftarLaundry) {
+            if (l.getNamaPelanggan().toLowerCase().contains(kunci)) {
+                sb.append(nomor++).append(". ").append(l.getInfoTeks()).append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada laundry yang cocok dengan nama: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
 
     public void simpanDataKeFile() {
         try {

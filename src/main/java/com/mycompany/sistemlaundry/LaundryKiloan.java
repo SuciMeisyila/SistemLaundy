@@ -53,6 +53,13 @@ public class LaundryKiloan extends Laundry implements DapatDiantar, DapatDinilai
                 getNamaPelanggan(), getNoTelepon(), getBeratKg(),
                 this.jenisLayanan, hitungTotal(), getStatus());
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[KILOAN] %s | Telp: %s | %.1f kg | Layanan: %s | Rp%,.0f | Status: %s",
+                getNamaPelanggan(), getNoTelepon(), getBeratKg(),
+                this.jenisLayanan, hitungTotal(), getStatus());
+    }
 
     @Override
     public void aksiLaundry() {

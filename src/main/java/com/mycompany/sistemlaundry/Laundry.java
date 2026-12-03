@@ -85,6 +85,11 @@ public abstract class Laundry implements Serializable{
     public static int getTotalLaundryBerhasilDibuat() {
         return totalLaundryBerhasilDibuat;
     }
+    
+    public String getInfoTeks() {
+        return String.format("[Laundry] %s | Telp: %s | Berat: %.1f kg | Status: %s",
+                this.namaPelanggan, this.noTelepon, this.beratKg, this.status);
+    }
 
     public void tampilkanInfo() {
         System.out.printf("[Laundry] Pelanggan: %-15s | Telp: %-13s | Berat: %5.1f kg | Status: %-9s%n",

@@ -48,6 +48,13 @@ public class LaundryDryCleaning extends Laundry implements DapatDiantar {
                 "[DRY CLEANING] Pelanggan: %-15s | Telp: %-13s | Jenis Pakaian: %-10s | Rp%,10.0f | Status: %-9s%n",
                 getNamaPelanggan(), getNoTelepon(), this.jenisPakaian, hitungTotal(), getStatus());
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[DRY CLEANING] %s | Telp: %s | Pakaian: %s | Rp%,.0f | Status: %s",
+                getNamaPelanggan(), getNoTelepon(), this.jenisPakaian,
+                hitungTotal(), getStatus());
+    }
 
     @Override
     public void aksiLaundry() {

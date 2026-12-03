@@ -67,6 +67,13 @@ public class LaundrySatuan extends Laundry implements DapatDinilai {
                 getNamaPelanggan(), getNoTelepon(), this.jenisBarang,
                 this.jumlahBarang, hitungTotal(), getStatus());
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[SATUAN] %s | Telp: %s | Barang: %s x%d | Rp%,.0f | Status: %s",
+                getNamaPelanggan(), getNoTelepon(), this.jenisBarang,
+                this.jumlahBarang, hitungTotal(), getStatus());
+    }
 
     @Override
     public void aksiLaundry() {
