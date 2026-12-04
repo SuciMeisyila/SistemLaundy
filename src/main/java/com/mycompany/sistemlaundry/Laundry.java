@@ -5,6 +5,7 @@
 package com.mycompany.sistemlaundry;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 /**
  *
  * @author ASUS
@@ -15,6 +16,11 @@ public abstract class Laundry implements Serializable{
     private String noTelepon;
     private double beratKg;
     private String status;
+    
+    private String metodePembayaran = "Tunai";
+    private LocalDate tanggalMasuk = LocalDate.now();
+    private String catatan = "";
+    private boolean lunas = false;
 
     static int totalLaundryBerhasilDibuat = 0;
 
@@ -80,6 +86,56 @@ public abstract class Laundry implements Serializable{
         if (status.equalsIgnoreCase("Diproses")) return "Diproses";
         if (status.equalsIgnoreCase("Selesai")) return "Selesai";
         return "Diambil";
+    }
+    
+    public String getMetodePembayaran() {
+        return (metodePembayaran == null || metodePembayaran.isBlank()) ? "Tunai" : metodePembayaran;
+    }
+
+    public void setMetodePembayaran(String metodePembayaran) throws DataTidakValidException {
+        if (metodePembayaran != null && !metodePembayaran.trim().isEmpty()) {
+            this.metodePembayaran = metodePembayaran.trim();
+        } else {
+            throw new DataTidakValidException("Metode pembayaran harus dipilih.");
+        }
+    }
+
+    public LocalDate getTanggalMasuk() {
+        return tanggalMasuk;
+    }
+
+    public void setTanggalMasuk(LocalDate tanggalMasuk) throws DataTidakValidException {
+        if (tanggalMasuk == null) {
+            throw new DataTidakValidException("Tanggal masuk harus dipilih.");
+        }
+        if (tanggalMasuk.isAfter(LocalDate.now())) {
+            throw new DataTidakValidException("Tanggal masuk tidak boleh di masa depan.");
+        }
+        this.tanggalMasuk = tanggalMasuk;
+    }
+
+    public String getCatatan() {
+        return (catatan == null || catatan.isBlank()) ? "-" : catatan;
+    }
+
+    public void setCatatan(String catatan) throws DataTidakValidException {
+        String bersih = (catatan == null) ? "" : catatan.trim();
+        if (bersih.length() > 200) {
+            throw new DataTidakValidException("Catatan maksimal 200 karakter.");
+        }
+        this.catatan = bersih;
+    }
+
+    public boolean isLunas() {
+        return lunas;
+    }
+
+    public void setLunas(boolean lunas) {
+        this.lunas = lunas;
+    }
+
+    public String getStatusBayar() {
+        return lunas ? "Lunas" : "Belum Lunas";
     }
 
     public static int getTotalLaundryBerhasilDibuat() {

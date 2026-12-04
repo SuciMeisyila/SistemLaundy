@@ -14,11 +14,17 @@ public class Pelanggan implements Serializable {
     private String idPelanggan;
     private String nama;
     private String noTelepon;
-
+    private String email;
+    
     public Pelanggan(String idPelanggan, String nama, String noTelepon) {
+        this(idPelanggan, nama, noTelepon, "-");
+    }
+
+    public Pelanggan(String idPelanggan, String nama, String noTelepon, String email) {
         this.idPelanggan = idPelanggan;
         this.nama = nama;
         this.noTelepon = noTelepon;
+        this.email = email;
     }
 
     public String getIdPelanggan() {
@@ -29,5 +35,8 @@ public class Pelanggan implements Serializable {
     }
     public String getNoTelepon() {
         return noTelepon;
+    }
+    public String getEmail() {
+        return  (email == null || email.isBlank()) ? "-" : email;
     }
 }

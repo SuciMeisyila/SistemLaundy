@@ -1,6 +1,7 @@
 package com.mycompany.sistemlaundry;
 
 import java.io.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
@@ -87,6 +88,14 @@ public class ManajemenOutletLaundry {
     public Laundry getLaundryInt(int index) {
         return daftarLaundry.get(index);
     }
+    
+    public void hapusLaundry(int index) {
+    if (index < 0 || index >= daftarLaundry.size()) {
+        throw new IndexOutOfBoundsException("Indeks laundry tidak valid.");
+    }
+    daftarLaundry.remove(index);
+    Laundry.totalLaundryBerhasilDibuat = daftarLaundry.size();
+}
 
     public int getJumlahLaundry() {
         return daftarLaundry.size();
@@ -131,7 +140,41 @@ public class ManajemenOutletLaundry {
         return sb.toString();
     }
 
-    public void simpanDataKeFile() {
+    public boolean pelangganTerdaftar(String idPelanggan) {
+        return dataPelanggan.containsKey(idPelanggan);
+    }
+
+    public boolean hapusLaundry(Laundry l) {
+        return daftarLaundry.remove(l);
+    }
+
+    public boolean hapusPelanggan(String idPelanggan) {
+        return dataPelanggan.remove(idPelanggan) != null;
+    }
+
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        ArrayList<Pelanggan> hasil = new ArrayList<>(dataPelanggan.values());
+        hasil.sort((a, b) -> a.getIdPelanggan().compareToIgnoreCase(b.getIdPelanggan()));
+        return hasil;
+    }
+
+    public String getIsiLogTeks() {
+        File fileLog = new File("log_transaksi.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada log transaksi laundry.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner baca = new Scanner(fileLog)) {
+            while (baca.hasNextLine()) {
+                sb.append(baca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membuka file log: " + e.getMessage();
+        }
+        return sb.length() == 0 ? "Log masih kosong." : sb.toString();
+    }
+
+    public boolean simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("data_laundry.dat");
             ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
@@ -141,8 +184,10 @@ public class ManajemenOutletLaundry {
 
             mesinPembeku.close();
             System.out.println("-> [SYSTEM LOG] Seluruh data berhasil disimpan (Serialization) ke dalam Harddisk!");
+            return true;
         } catch (Exception e) {
             System.out.println("-> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
+            return false;
         }
     }
 
