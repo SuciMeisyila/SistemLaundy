@@ -38,14 +38,12 @@
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
 
-            <!-- TAB 1: MANAJEMEN LAUNDRY -->
             <Tab text="Manajemen Laundry">
                 <HBox spacing="18">
                     <padding>
                         <Insets bottom="15" left="15" right="15" top="15"/>
                     </padding>
 
-                    <!-- Kolom Kiri: Form Input Laundry Lengkap -->
                     <ScrollPane fitToWidth="true" prefWidth="440" style="-fx-background-color: transparent;">
                         <VBox spacing="8">
                             <padding>
@@ -55,7 +53,6 @@
                             <Label text="Form Tambah Laundry (FXML)"
                                    style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
 
-                            <!-- RadioButton + ToggleGroup -->
                             <Label text="Jenis Layanan Laundry:"/>
                             <HBox spacing="12">
                                 <RadioButton fx:id="rbKiloan" selected="true" text="Kiloan"
@@ -67,7 +64,6 @@
                             </HBox>
 
                             <GridPane hgap="10" vgap="4">
-                                <!-- Baris 0-1: Nama Pelanggan -->
                                 <Label text="Nama Pelanggan:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                                 <TextField fx:id="tfNamaPelanggan" prefWidth="240"
                                            promptText="Minimal 2 karakter..."
@@ -77,7 +73,6 @@
                                        style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
                                        GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-                                <!-- Baris 2-3: No. Telepon -->
                                 <Label text="No. Telepon:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                                 <TextField fx:id="tfNoTelepon" prefWidth="240"
                                            promptText="10-13 digit angka..."
@@ -87,7 +82,6 @@
                                        style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
                                        GridPane.columnIndex="1" GridPane.rowIndex="3"/>
 
-                                <!-- Baris 4-5: Berat (kg) -->
                                 <Label text="Berat (kg):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
                                 <TextField fx:id="tfBeratKg" prefWidth="240"
                                            promptText="Contoh: 3.5 (Tekan Enter)"
@@ -97,7 +91,6 @@
                                        style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
                                        GridPane.columnIndex="1" GridPane.rowIndex="5"/>
 
-                                <!-- Baris 6-7: ComboBox Status -->
                                 <Label text="Status Pesanan:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
                                 <ComboBox fx:id="cbStatus" prefWidth="240" promptText="Pilih Status"
                                           GridPane.columnIndex="1" GridPane.rowIndex="6"/>
@@ -105,7 +98,6 @@
                                        style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
                                        GridPane.columnIndex="1" GridPane.rowIndex="7"/>
 
-                                <!-- Baris 8-9: DatePicker Tanggal Masuk -->
                                 <Label text="Tanggal Masuk:" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
                                 <DatePicker fx:id="dpTanggalMasuk" prefWidth="240"
                                             GridPane.columnIndex="1" GridPane.rowIndex="8"/>
@@ -113,7 +105,6 @@
                                        style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
                                        GridPane.columnIndex="1" GridPane.rowIndex="9"/>
 
-                                <!-- Baris 10-11: Atribut Khusus Dinamis 1 -->
                                 <Label fx:id="lblDetail1" text="Jenis Layanan:"
                                        GridPane.columnIndex="0" GridPane.rowIndex="10"/>
                                 <TextField fx:id="tfDetail1" prefWidth="240"
@@ -124,7 +115,6 @@
                                        style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
                                        GridPane.columnIndex="1" GridPane.rowIndex="11"/>
 
-                                <!-- Baris 12-13: Atribut Khusus Dinamis 2 -->
                                 <Label fx:id="lblDetail2" text="Harga per Kg (Rp):"
                                        GridPane.columnIndex="0" GridPane.rowIndex="12"/>
                                 <TextField fx:id="tfDetail2" prefWidth="240"
@@ -136,15 +126,12 @@
                                        GridPane.columnIndex="1" GridPane.rowIndex="13"/>
                             </GridPane>
 
-                            <!-- TextArea Catatan -->
                             <Label text="Catatan Tambahan (Opsional):"/>
                             <TextArea fx:id="taCatatan" prefRowCount="2" wrapText="true"
                                       promptText="Catatan pewangi, lipatan, atau instruksi khusus..."/>
 
-                            <!-- CheckBox Antar Jemput -->
                             <CheckBox fx:id="chkAntarJemput" text="Gunakan layanan antar-jemput"/>
 
-                            <!-- Dua Tombol Memanggil 1 Method ActionEvent Bersama -->
                             <HBox spacing="10">
                                 <Button fx:id="btnTambahLaundry" text="Tambah Laundry"
                                         onAction="#handleAksiLaundry"
@@ -156,7 +143,6 @@
                         </VBox>
                     </ScrollPane>
 
-                    <!-- Kolom Kanan: Live Search, ListView (MouseEvent), dan Aksi Dialog -->
                     <VBox spacing="10" HBox.hgrow="ALWAYS">
                         <Label text="Daftar Laundry (Klik Ganda = Detail | Klik Kanan = Info Cepat)"
                                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
@@ -184,7 +170,6 @@
                 </HBox>
             </Tab>
 
-            <!-- TAB 2: REGISTRASI PELANGGAN -->
             <Tab text="Manajemen Pelanggan">
                 <HBox spacing="20">
                     <padding>
@@ -232,7 +217,6 @@
                 </HBox>
             </Tab>
 
-            <!-- TAB 3: RINGKASAN & LOG -->
             <Tab text="Ringkasan &amp; Log">
                 <VBox spacing="12">
                     <padding>
@@ -274,7 +258,6 @@
         </TabPane>
     </center>
 
-    <!-- ZONA BOTTOM: Status Bar -->
     <bottom>
         <HBox alignment="CENTER_LEFT" spacing="15"
               style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-border-width: 1 0 0 0;">
