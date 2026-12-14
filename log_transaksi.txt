@@ -1,3 +1,4 @@
 Pelanggan: Andi (P001) | Berat: 3.0 kg | Status: Diproses
 Pelanggan: Budi (P002) | Berat: 0.5 kg | Status: Selesai
 Pelanggan: Andi (P001) | Berat: 3.0 kg | Status: Diproses
+[2026-12-14] Pelanggan: Suci (P001) | Berat: 3.0 kg | Status: Diproses
